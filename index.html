@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone - Online Shopping</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+  <nav class="navbar">
+
+    <div class="logo"><h2>ShopZone</h2></div>
+
+    <div class="location">
+      <i class="fa-solid fa-location-dot"></i>
+      <div><p>Deliver to</p><h4>India</h4></div>
+    </div>
+
+    <div class="search-box">
+      <select id="search-category">
+        <option value="all">All</option>
+        <option value="Mobiles">Mobiles</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Laptops">Laptops</option>
+        <option value="Kitchen">Kitchen</option>
+      </select>
+      <input type="text" id="search-input" placeholder="Search products...">
+      <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <div class="nav-links">
+      <div class="wishlist-nav" id="wishlist-nav-btn">
+        <p>My</p><h4><i class="fa-regular fa-heart"></i> Wishlist</h4>
+      </div>
+      <div>
+        <p>Hello, Sign In</p><h4>Account</h4>
+      </div>
+      <div>
+        <p>Returns</p><h4>&amp; Orders</h4>
+      </div>
+      <div class="cart" id="cart-nav-btn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="menu">
+    <a href="#" data-cat="all">All</a>
+    <a href="#" data-cat="deals">Today's Deals</a>
+    <a href="#" data-cat="Electronics">Electronics</a>
+    <a href="#" data-cat="Fashion">Fashion</a>
+    <a href="#" data-cat="Kitchen">Kitchen</a>
+    <a href="#" data-cat="Laptops">Laptops</a>
+    <a href="#" data-cat="Mobiles">Mobiles</a>
+    <a href="#">Prime</a>
+    <a href="#">Customer Service</a>
+  </div>
+</header>
+
+<!-- ================= CART SIDEBAR ================= -->
+<div class="overlay" id="cart-overlay"></div>
+<div class="sidebar" id="cart-sidebar">
+  <div class="sidebar-header">
+    <h3><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h3>
+    <button class="close-btn" id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-body" id="cart-body">
+    <div class="empty-msg"><i class="fa-solid fa-cart-shopping"></i><p>Your cart is empty</p></div>
+  </div>
+  <div class="sidebar-footer" id="cart-footer" style="display:none">
+    <div class="total-row"><span>Subtotal:</span><strong id="cart-total">₹0</strong></div>
+    <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+    <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<!-- ================= WISHLIST SIDEBAR ================= -->
+<div class="overlay" id="wishlist-overlay"></div>
+<div class="sidebar" id="wishlist-sidebar">
+  <div class="sidebar-header">
+    <h3><i class="fa-regular fa-heart"></i> My Wishlist</h3>
+    <button class="close-btn" id="wishlist-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-body" id="wishlist-body">
+    <div class="empty-msg"><i class="fa-regular fa-heart"></i><p>Your wishlist is empty</p></div>
+  </div>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Big Shopping Festival</h1>
+    <p>Up to 70% OFF on Electronics</p>
+    <button onclick="scrollToProducts()">Shop Now <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="section-wrap">
+  <h2 class="section-title">Shop by Category</h2>
+  <div class="categories">
+    <div class="cat-box" data-cat="Mobiles">
+      <div class="cat-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+      <h3>Mobiles</h3>
+    </div>
+    <div class="cat-box" data-cat="Electronics">
+      <div class="cat-icon"><i class="fa-solid fa-headphones"></i></div>
+      <h3>Electronics</h3>
+    </div>
+    <div class="cat-box" data-cat="Laptops">
+      <div class="cat-icon"><i class="fa-solid fa-laptop"></i></div>
+      <h3>Laptops</h3>
+    </div>
+    <div class="cat-box" data-cat="Fashion">
+      <div class="cat-icon"><i class="fa-solid fa-shirt"></i></div>
+      <h3>Fashion</h3>
+    </div>
+    <div class="cat-box" data-cat="Kitchen">
+      <div class="cat-icon"><i class="fa-solid fa-utensils"></i></div>
+      <h3>Kitchen</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEARCH RESULTS ================= -->
+<section class="section-wrap" id="search-results-section" style="display:none">
+  <div class="section-header">
+    <h2 class="section-title" id="search-result-title">Search Results</h2>
+    <button class="clear-filter-btn" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i> Clear</button>
+  </div>
+  <div class="product-grid" id="search-results-grid"></div>
+</section>
+
+<!-- ================= TODAY'S DEALS ================= -->
+<section class="section-wrap" id="deals-section">
+  <h2 class="section-title">Today's Deals 🔥</h2>
+  <div class="product-grid" id="deals-grid"></div>
+</section>
+
+<!-- ================= OFFER BANNER ================= -->
+<section class="offer-banner">
+  <div class="offer-content">
+    <p class="offer-sub">Limited Time</p>
+    <h1>Summer Sale</h1>
+    <p class="offer-desc">Flat 50% OFF on Fashion</p>
+    <button onclick="filterCat('Fashion')">Explore Now <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ================= RECOMMENDED ================= -->
+<section class="section-wrap" id="recommended-section">
+  <h2 class="section-title">Recommended For You ⭐</h2>
+  <div class="product-grid" id="recommended-grid"></div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <h3><i class="fa-solid fa-chevron-up"></i> Back to Top</h3>
+  </div>
+  <div class="footer-content">
+    <div>
+      <h4>Get to Know Us</h4>
+      <p>About</p><p>Careers</p><p>Blog</p><p>Press</p>
+    </div>
+    <div>
+      <h4>Connect With Us</h4>
+      <p><i class="fa-brands fa-facebook"></i> Facebook</p>
+      <p><i class="fa-brands fa-instagram"></i> Instagram</p>
+      <p><i class="fa-brands fa-twitter"></i> Twitter</p>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <p>Contact Us</p><p>Support</p><p>FAQ</p>
+    </div>
+    <div>
+      <h4>Payment Methods</h4>
+      <p><i class="fa-brands fa-cc-visa"></i> Visa</p>
+      <p><i class="fa-brands fa-cc-mastercard"></i> MasterCard</p>
+      <p>UPI / Paytm</p>
+    </div>
+  </div>
+  <div class="copyright"><p>© 2026 ShopZone. All Rights Reserved.</p></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
